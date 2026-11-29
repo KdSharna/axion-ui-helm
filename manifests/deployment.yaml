@@ -1,0 +1,24 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: axion-ui
+  namespace: axion
+
+spec:
+  replicas: 1
+  selector: 
+    matchLabels: 
+      app: axion-app
+  
+  template: 
+    metadata: 
+      labels: 
+        app: axion-app
+
+    spec: 
+      containers: 
+      - name: axion-ui
+        image: akscon001.azurecr.io/axion-ui:v1
+        ports: 
+        - containerPort: 80

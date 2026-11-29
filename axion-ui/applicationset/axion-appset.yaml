@@ -1,0 +1,46 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: axion-appset
+  namespace: argocd
+
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+            namespace: axion-dev
+            valuesFile: values-dev.yaml
+
+          - env: qa
+            namespace: axion-qa
+            valuesFile: values-qa.yaml
+
+          - env: prod
+            namespace: axion-prod
+            valuesFile: values-prod.yaml
+
+  template:
+    metadata:
+      name: 'axion-{{env}}'
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://kapil0630@dev.azure.com/kapil0630/Axion-App-Deployment/_git/axion-ui_helm
+        targetRevision: main
+        path: helm/axion-ui
+        helm:
+          valueFiles:
+            - values.yaml
+            - '{{valuesFile}}'
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{namespace}}'
+
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true

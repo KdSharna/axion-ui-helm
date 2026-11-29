@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+replicaCount: 1
+
+name: axion-telemetry
+image:
+  repository: akscon002.azurecr.io/axion-telemetry
+  tag: "813"
+
+containerPort: 8000
+database:
+  url: "postgresql://axion:axion123@postgres.axion.svc.cluster.local:5432/axiondb"
+
+service: 
+  metadata: 
+    name: axion-dev-service
+  spec:
+    type: ClusterIP
+ports:
+  port: 80
+  targetPort: 8000
+
+ingress:
+  enabled: true
+  className: webapprouting.kubernetes.azure.com
+  host: axion-qa.kds14.shop
+  path: /
+  pathType: Prefix
+  serviceName: axion-qa-service
+  servicePort: 80

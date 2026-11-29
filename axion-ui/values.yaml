@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+replicaCount: 1
+name: axion-telemetry
+
+image:
+  repository: akscon001.azurecr.io/axion-telemetry
+  tag: "814"
+
+containerPort: 8000
+
+database:
+  url: "postgresql://axion:axion123@postgres.axion.svc.cluster.local:5432/axiondb"
+
+service:
+  spec:
+    type: ClusterIP
+
+ports:
+  port: 80
+  targetPort: 8000
+
+ingress:
+  enabled: false
